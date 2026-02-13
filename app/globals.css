@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 25% 8%;
+    --foreground: 0 0% 95%;
+    --card: 230 20% 12%;
+    --card-foreground: 0 0% 95%;
+    --popover: 230 20% 12%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 217 70% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 15% 18%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 230 15% 18%;
+    --muted-foreground: 230 10% 55%;
+    --accent: 230 20% 22%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100% / 0.1;
+    --input: 0 0% 100% / 0.1;
+    --ring: 217 70% 58%;
+    --chart-1: 160 70% 50%;
+    --chart-2: 40 90% 55%;
+    --chart-3: 350 70% 60%;
+    --chart-4: 217 70% 58%;
+    --chart-5: 280 50% 60%;
+    --radius: 1rem;
+    --sidebar-background: 230 20% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 217 70% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 230 20% 16%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 100% / 0.08;
+    --sidebar-ring: 217 70% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Mesh gradient background - immersive spatial canvas */
+.mesh-gradient {
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(59, 48, 138, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(30, 64, 120, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 85%, rgba(20, 20, 55, 0.5) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 60%, rgba(45, 30, 80, 0.2) 0%, transparent 40%),
+    linear-gradient(160deg, #08081a 0%, #0d0d28 20%, #0b1120 45%, #0f0f2a 70%, #080818 100%);
+}
+
+/* ===== Liquid Glass Material System ===== */
+
+/* Primary glass surface - bg-black/40 + blur-2xl (iOS 26 spec) */
+.liquid-glass {
+  background: rgba(0, 0, 0, 0.40);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 20px rgba(255, 255, 255, 0.02),
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Elevated glass - higher z with stronger blur */
+.liquid-glass-elevated {
+  background: rgba(0, 0, 0, 0.50);
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 30px rgba(255, 255, 255, 0.03),
+    0 16px 48px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Subtle glass - for nested cards (lower opacity) */
+.liquid-glass-subtle {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Interactive glass - hover state with increased blur */
+.liquid-glass-interactive {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-glass-interactive:hover {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(50px) saturate(200%);
+  -webkit-backdrop-filter: blur(50px) saturate(200%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 20px rgba(255, 255, 255, 0.03),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Dock glass - extra heavy blur for floating dock */
+.liquid-glass-dock {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(80px) saturate(200%);
+  -webkit-backdrop-filter: blur(80px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 30px rgba(255, 255, 255, 0.03),
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Active pill indicator */
+.glass-pill-active {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Neon status indicators */
+.neon-emerald {
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.5), 0 0 12px rgba(52, 211, 153, 0.2);
+}
+.neon-amber {
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.5), 0 0 12px rgba(251, 191, 36, 0.2);
+}
+.neon-rose {
+  box-shadow: 0 0 6px rgba(251, 113, 133, 0.5), 0 0 12px rgba(251, 113, 133, 0.2);
+}
+.neon-sky {
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.5), 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+/* Focus glow for inputs */
+.input-focus-glow:focus {
+  box-shadow:
+    inset 0 0 12px rgba(96, 165, 250, 0.15),
+    0 0 20px rgba(96, 165, 250, 0.1);
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
